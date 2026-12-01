@@ -29,9 +29,11 @@ flowchart LR
 Within a minute of arriving, every email is:
 1. **Filed as noise** if it needs no action (newsletters, spam, out-of-office replies, sales pitches...).
 2. **Sent to one of 6 teams** (Technical Maintenance, Safety & Compliance, Cleaning & Hygiene, Security & Access, Workplace Services, Accounts & Finance).
-3. **Given an urgency and a reply deadline**: P1 Emergency (2 hours, day or night), P2 Important (1 working day), P3 Can wait (3 working days).
+3. **Given an urgency and a reply deadline**: P1 Emergency (2 working hours, alert sent at once day or night), P2 Important (1 working day), P3 Can wait (3 working days).
 4. **Grouped with emails about the same problem** into one issue, matched on client, site and problem.
-5. **Alerted in the team's Slack channel**, with buttons to mark the issue Answered or Solved.
+5. **Alerted in the team's Slack channel**, with buttons to mark the issue Answered or Solved. The buttons always sit on the newest message of the issue.
+6. **Chased if nobody answers**: a reminder in the issue's thread at half the reply deadline, and another when the deadline passes.
+7. **Placed by the manager when the AI cannot decide**: the manager gets a private Slack message with a team list and an urgency list, and chooses Send, "I'll handle it" or "It's noise".
 
 Every evening the manager receives a digest: emails per team, urgencies, new issues, what was answered and solved, and every issue past its deadline.
 
@@ -59,7 +61,7 @@ Every evening the manager receives a digest: emails per team, urgencies, new iss
 
 ## Built for the real world
 
-- **Nothing urgent is held back, nobody is woken up for nothing.** P1 alerts go out at once; P2 and P3 wait for working hours.
+- **Nothing urgent is held back, nobody is woken up for nothing.** P1 alerts go out at once; P2 and P3 alerts and all reminders wait for working hours.
 - **No email is ever lost.** If the AI fails, the email goes to the manager as "unsorted". If Slack fails, the alert is retried every 5 minutes. If the server is off, emails are picked up when it comes back.
 - **No duplicates.** The same email is never processed twice; one problem gives one alert.
 - **Secure buttons.** Every Slack click is checked; fake requests are refused.
@@ -69,7 +71,7 @@ Every evening the manager receives a digest: emails per team, urgencies, new iss
 
 ## How it is built
 
-- 7 n8n workflows: sort incoming emails, send alerts, Slack buttons, daily digest, weekly cleanup, report a failure, health check.
+- 8 live n8n workflows: sort incoming emails, send alerts (and reminders), Slack buttons, daily digest, weekly cleanup, report a failure, health check, plus a "catch-up" workflow the person who runs the system starts by hand after an outage to sort the emails that were missed.
 - A Supabase (Postgres) database holding emails, issues, the full history of each issue, alerts and settings. Saving an email and its issue happens in one all-or-nothing step.
 - Two AI steps: one sorts the email, one compares it with the known issues.
 
