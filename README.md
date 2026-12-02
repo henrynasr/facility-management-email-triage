@@ -53,7 +53,7 @@ Every evening the manager receives a digest: emails per team, urgencies, new iss
 
 ![Daily digest, second part](daily-digest-2.png)
 
-**The main n8n workflow**, "Sort incoming emails": check the email, sort it with AI, match it to a known issue, save, apply Gmail labels, alert the team. Every failure exit (in orange) goes to a shared "Report a failure" workflow:
+**The main n8n workflow**, "Sort incoming emails": check the email, sort it with AI, match it to a known issue, save, apply Gmail labels, alert the team. Every failure exit (in orange) goes to a shared warning workflow:
 
 ![Sort incoming emails workflow, first part](workflow-sort-emails-1.png)
 
